@@ -1,5 +1,6 @@
-import * as core from "@actions/core";
 import * as util from "node:util";
+
+import * as workflow from "./workflow.ts";
 
 export interface PackageChangeDetectorActionOptions {
 	owner: string;
@@ -16,7 +17,7 @@ export async function packageChangeDetectorAction({
 	refHead,
 	repo,
 }: PackageChangeDetectorActionOptions) {
-	core.debug(`Comparing package.json at ${refBase} and ${refHead}`);
+	workflow.debug(`Comparing package.json at ${refBase} and ${refHead}`);
 
 	const [packageJsonPrevious, packageJsonUpdated] = await Promise.all([
 		getPackageJsonAt(refBase),
@@ -27,7 +28,7 @@ export async function packageChangeDetectorAction({
 		.flatMap((property) => property.split(/\n,/))
 		.filter(Boolean);
 
-	core.debug(`Will check properties: ${propertyKeys.join(", ")}`);
+	workflow.debug(`Will check properties: ${propertyKeys.join(", ")}`);
 
 	const changed = propertyKeys.some(
 		(propertyKey) =>
@@ -37,7 +38,7 @@ export async function packageChangeDetectorAction({
 			),
 	);
 
-	core.setOutput("changed", changed.toString());
+	workflow.setOutput("changed", changed.toString());
 
 	async function getPackageJsonAt(ref: string) {
 		const response = await fetch(
@@ -46,7 +47,7 @@ export async function packageChangeDetectorAction({
 
 		const body = await response.text();
 
-		core.debug(`Body at ${ref}: ${body}`);
+		workflow.debug(`Body at ${ref}: ${body}`);
 
 		return JSON.parse(body) as Record<string, unknown>;
 	}
