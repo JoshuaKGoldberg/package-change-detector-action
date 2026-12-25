@@ -39,7 +39,8 @@ async function packageChangeDetectorAction({ owner, properties, refBase, refHead
         getPackageJsonAt(refHead),
     ]);
     const propertyKeys = properties
-        .flatMap((property) => property.split(/\n,/))
+        .flatMap((property) => property.split(","))
+        .map((property) => property.trim())
         .filter(Boolean);
     workflow/* debug */.Yz(`Will check properties: ${propertyKeys.join(", ")}`);
     const changed = propertyKeys.some((propertyKey) => !external_node_util_namespaceObject.isDeepStrictEqual(packageJsonPrevious[propertyKey], packageJsonUpdated[propertyKey]));

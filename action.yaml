@@ -2,7 +2,7 @@ author: JoshuaKGoldberg
 description: GitHub Action that outputs whether the package.json file changed. 👛
 inputs:
   properties:
-    description: The list of properties to check for changes in package.json.
+    description: The list of properties to check for changes in package.json, separated by commas or newlines.
     required: true
 name: package-change-detector-action
 runs:
