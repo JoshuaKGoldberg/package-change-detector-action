@@ -1,5 +1,4 @@
-import * as github from "@actions/github";
-
+import { getContext } from "../workflow.ts";
 import { runPackageChangeDetectorAction } from "./runPackageChangeDetectorAction.ts";
 
-await runPackageChangeDetectorAction(github.context);
+await runPackageChangeDetectorAction(getContext());

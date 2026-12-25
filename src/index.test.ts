@@ -5,7 +5,7 @@ import { packageChangeDetectorAction } from "./index.ts";
 const mockDebug = vi.fn();
 const mockSetOutput = vi.fn();
 
-vi.mock("@actions/core", () => ({
+vi.mock("./workflow.ts", () => ({
 	get debug() {
 		return mockDebug;
 	},

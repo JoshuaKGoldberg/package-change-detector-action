@@ -1,13 +1,13 @@
-import type * as github from "@actions/github";
-
 import { describe, expect, it, vi } from "vitest";
+
+import type { WorkflowContext } from "../workflow.ts";
 
 import { runPackageChangeDetectorAction } from "./runPackageChangeDetectorAction.ts";
 
 const mockGetMultilineInput = vi.fn();
 const mockSetFailed = vi.fn();
 
-vi.mock("@actions/core", () => ({
+vi.mock("../workflow.ts", () => ({
 	get getMultilineInput() {
 		return mockGetMultilineInput;
 	},
@@ -28,7 +28,7 @@ describe(runPackageChangeDetectorAction, () => {
 	it("sets a failure if there is no pull_request or pull_request_target in the payload", async () => {
 		const context = {
 			payload: {},
-		} as unknown as typeof github.context;
+		} as unknown as WorkflowContext;
 
 		await runPackageChangeDetectorAction(context);
 
@@ -48,7 +48,7 @@ describe(runPackageChangeDetectorAction, () => {
 					},
 				},
 			},
-		} as unknown as typeof github.context;
+		} as unknown as WorkflowContext;
 
 		await runPackageChangeDetectorAction(context);
 
@@ -68,7 +68,7 @@ describe(runPackageChangeDetectorAction, () => {
 					head: {},
 				},
 			},
-		} as unknown as typeof github.context;
+		} as unknown as WorkflowContext;
 
 		await runPackageChangeDetectorAction(context);
 
@@ -97,7 +97,7 @@ describe(runPackageChangeDetectorAction, () => {
 			},
 			properties,
 			repo: { owner, repo },
-		} as unknown as typeof github.context;
+		} as unknown as WorkflowContext;
 
 		mockGetMultilineInput.mockReturnValueOnce(properties);
 
