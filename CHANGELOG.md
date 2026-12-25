@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.3](https://github.com/JoshuaKGoldberg/package-change-detector-action/compare/v0.0.2...v0.0.3) (2026-12-25)
+
+### Bug Fixes
+
+- replace [@actions](https://github.com/actions) packages with small workflow helpers ([#85](https://github.com/JoshuaKGoldberg/package-change-detector-action/issues/85)) ([dfc3e47](https://github.com/JoshuaKGoldberg/package-change-detector-action/commit/dfc3e47d96ab1810907faafc0f1b6fe8e6a725a6)), references [#39](https://github.com/JoshuaKGoldberg/package-change-detector-action/issues/39) [#40](https://github.com/JoshuaKGoldberg/package-change-detector-action/issues/40)
+
 ## [0.0.2](https://github.com/JoshuaKGoldberg/package-change-detector-action/compare/v0.0.1...v0.0.2) (2026-11-24)
 
 ### Bug Fixes
