@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.4](https://github.com/JoshuaKGoldberg/package-change-detector-action/compare/v0.0.3...v0.0.4) (2026-12-25)
+
+### Bug Fixes
+
+- split comma-separated properties ([#86](https://github.com/JoshuaKGoldberg/package-change-detector-action/issues/86)) ([8d6c3ef](https://github.com/JoshuaKGoldberg/package-change-detector-action/commit/8d6c3efd494279a42751112eace6d255e21a3edd))
+
 ## [0.0.3](https://github.com/JoshuaKGoldberg/package-change-detector-action/compare/v0.0.2...v0.0.3) (2026-12-25)
 
 ### Bug Fixes
