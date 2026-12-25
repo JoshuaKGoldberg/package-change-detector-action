@@ -136,6 +136,35 @@ describe(packageChangeDetectorAction, () => {
 		expect(mockSetOutput).toHaveBeenCalledWith("changed", "true");
 	});
 
+	it("resolves with true when a property in a comma-separated line changed", async () => {
+		const properties = ["engines, exports,type"];
+
+		globalThis.fetch = vi
+			.fn()
+			.mockResolvedValueOnce({
+				text: () =>
+					Promise.resolve(
+						JSON.stringify({ exports: "./a.js", type: "module" }),
+					),
+			})
+			.mockResolvedValueOnce({
+				text: () =>
+					Promise.resolve(
+						JSON.stringify({ exports: "./b.js", type: "module" }),
+					),
+			});
+
+		await packageChangeDetectorAction({
+			owner,
+			properties,
+			refBase,
+			refHead,
+			repo,
+		});
+
+		expect(mockSetOutput).toHaveBeenCalledWith("changed", "true");
+	});
+
 	it("resolves with true when multiple properties are provided across lines and two changed", async () => {
 		const properties = ["engines", "exports,type"];
 

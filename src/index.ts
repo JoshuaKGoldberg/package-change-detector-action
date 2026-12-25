@@ -25,7 +25,8 @@ export async function packageChangeDetectorAction({
 	]);
 
 	const propertyKeys = properties
-		.flatMap((property) => property.split(/\n,/))
+		.flatMap((property) => property.split(","))
+		.map((property) => property.trim())
 		.filter(Boolean);
 
 	workflow.debug(`Will check properties: ${propertyKeys.join(", ")}`);
